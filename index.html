@@ -1,2 +1,435 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TRTify</title></head>
-<body style="font-family:system-ui;background:#F8FAF6;color:#1F2D2B;display:grid;place-items:center;min-height:100vh;margin:0"><p>TRTify is coming soon.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRTify: a private testosterone tracker for TRT and T</title>
+<meta name="description" content="Log T shots in one tap, rotate injection spots, see your estimated level between doses and understand your labs in plain words. Private by design: no account, no ads, your data stays on your phone.">
+<meta name="theme-color" content="#F8FAF6">
+<link rel="canonical" href="https://trtify.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRTify">
+<meta property="og:title" content="TRTify: a private testosterone tracker">
+<meta property="og:description" content="Log shots, rotate spots, see your estimated level and read your labs in plain words. For men on TRT and trans and nonbinary people on T.">
+<meta property="og:image" content="https://trtify.com/img/og.png">
+<meta property="og:url" content="https://trtify.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"TRTify: Testosterone Tracker","alternateName":"TRTify","author":{"@type":"Organization","name":"Voratille Apps"},"operatingSystem":"Android","applicationCategory":"HealthApplication","url":"https://trtify.com/"}
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7FA958"/><stop offset=".55" stop-color="#A7C957"/><stop offset="1" stop-color="#C9DFA6"/></linearGradient>
+    <symbol id="mark" viewBox="180 180 680 680">
+      <g transform="translate(-27 0)">
+        <path d="M232 418 C292 290 520 196 700 196 C800 196 850 246 846 318 C842 380 800 440 742 492 C796 422 816 362 802 322 C784 270 704 246 612 254 C474 266 332 330 232 418 Z" fill="url(#sw)"/>
+        <path d="M250 486 C276 432 330 404 400 404 L788 404 L766 506 L620 506 L556 838 L410 838 L474 506 L330 506 C296 506 268 500 250 486 Z" fill="#1F2D2B"/>
+      </g>
+    </symbol>
+    <symbol id="gplay" viewBox="0 0 24 24">
+      <path fill="#00D7FE" d="M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.6-9.7L3.6 2.3z"/>
+      <path fill="#FFCE00" d="M16.4 15.2 13.2 12l3.2-3.2 3.9 2.2c1.1.6 1.1 1.6 0 2.2l-3.9 2z"/>
+      <path fill="#FF3A44" d="M16.4 15.2 13.2 12l-9.6 9.7c.4.4 1 .4 1.7 0l11.1-6.5z"/>
+      <path fill="#00F076" d="M16.4 8.8 5.3 2.3c-.7-.4-1.3-.4-1.7 0l9.6 9.7 3.2-3.2z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#DFF0D1"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#4C7740" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check-d" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#33463F"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#A7C957" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F6E5D6"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="#B5651D" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="body" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="9.5" rx="6.2" ry="7.2"/>
+      <path d="M46.5 15 L53.5 15 L54 20 L46 20 Z"/>
+      <path d="M33 21 Q50 18 67 21 Q72 22.5 72.5 28 L70 44 Q68.5 50 69 56 Q69.5 60 66 61 L34 61 Q30.5 60 31 56 Q31.5 50 30 44 L27.5 28 Q28 22.5 33 21 Z"/>
+      <path d="M27.6 23.5 Q23.5 25 23 31 L20.5 50 Q20 55 21.5 58 Q23.5 59.5 24.6 57.5 L27 49 L29.6 33 Z"/>
+      <path d="M72.4 23.5 Q76.5 25 77 31 L79.5 50 Q80 55 78.5 58 Q76.5 59.5 75.4 57.5 L73 49 L70.4 33 Z"/>
+      <path d="M34 60 L49.2 60 L48.5 72 L47 97 Q44 99 40.5 97 L38.5 75 Q33 66 34 60 Z"/>
+      <path d="M66 60 L50.8 60 L51.5 72 L53 97 Q56 99 59.5 97 L61.5 75 Q67 66 66 60 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="TRTify home"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span>TRT<b>ify</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#level">Your level</a>
+      <a href="#rotate">Spots</a>
+      <a href="#labs">Labs</a>
+      <a href="#ont">On T</a>
+      <a href="#faq">FAQ</a>
+      <a class="pill" href="#get">Get TRTify</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow"><i aria-hidden="true">💉</i>For men on TRT and anyone on T</p>
+        <h1>Your T, <span class="swoosh">on track.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 22 C80 6 200 2 296 14" fill="none" stroke="url(#sw)" stroke-width="9" stroke-linecap="round"/></svg></span></h1>
+        <p class="lede">TRTify is a calm, private tracker for testosterone. <strong>Log a dose in one tap</strong>, rotate your injection spots, see your estimated level between doses and understand your labs in plain words.</p>
+        <div class="cta-row">
+          <span class="store" role="img" aria-label="Coming soon to Google Play"><svg aria-hidden="true"><use href="#gplay"/></svg><span><small>Coming soon to</small>Google Play</span></span>
+          <a class="btn ghost" href="#level">See how it works</a>
+        </div>
+        <p class="facts"><span>Free to download</span><span>No account</span><span>No ads</span><span>Works offline</span><span>20 languages</span></p>
+      </div>
+
+      <div class="stage reveal" aria-label="TRTify on a phone">
+        <div class="phone"><img src="/img/screen-today.jpg" width="1206" height="2622" alt="The TRTify Today screen with the next dose, estimated level ring and quick check-in"></div>
+        <div class="float widget" aria-hidden="true">
+          <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#E3E9DE" stroke-width="5"/><circle cx="18" cy="18" r="14" fill="none" stroke="#5F8F4E" stroke-width="5" stroke-linecap="round" stroke-dasharray="62 88" transform="rotate(-90 18 18)"/></svg>
+          <small>Next dose</small>
+          <b>Tomorrow</b>
+          <span>8:00 PM · left shoulder</span>
+        </div>
+        <div class="float mini-curve" aria-hidden="true">
+          <small>Estimated level</small>
+          <svg viewBox="0 0 230 70" preserveAspectRatio="none"><defs><linearGradient id="mc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7C957" stop-opacity=".45"/><stop offset="1" stop-color="#A7C957" stop-opacity="0"/></linearGradient></defs><path d="M0 50 C14 20 22 16 34 20 S70 44 82 46 C94 22 104 16 116 20 S152 44 164 46 C176 22 186 16 198 20 S222 40 230 44 V70 H0 Z" fill="url(#mc)"/><path d="M0 50 C14 20 22 16 34 20 S70 44 82 46 C94 22 104 16 116 20 S152 44 164 46 C176 22 186 16 198 20 S222 40 230 44" fill="none" stroke="#5F8F4E" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="40" r="5" fill="#1F2D2B" stroke="#fff" stroke-width="2.5"/></svg>
+        </div>
+        <span class="sticker site" aria-hidden="true"><i></i>Next spot: left shoulder</span>
+        <span class="sticker lock" aria-hidden="true">🔒 Stays on your phone</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ribbon" aria-hidden="true">
+    <div class="track">
+      <ul><li>Injections</li><li>Gel &amp; cream</li><li>Pellets</li><li>hCG</li><li>Estrogen blockers</li><li>Labs</li><li>Check-ins</li><li>Blood pressure</li><li>Progress photos</li><li>Voice diary</li><li>Doctor report</li></ul>
+      <ul><li>Injections</li><li>Gel &amp; cream</li><li>Pellets</li><li>hCG</li><li>Estrogen blockers</li><li>Labs</li><li>Check-ins</li><li>Blood pressure</li><li>Progress photos</li><li>Voice diary</li><li>Doctor report</li></ul>
+    </div>
+  </div>
+
+  <!-- LEVEL DEMO -->
+  <section id="level">
+    <div class="wrap demo">
+      <div class="reveal">
+        <span class="kicker">Your estimated level</span>
+        <h2 class="h2">See the curve between your doses.</h2>
+        <p class="sub">The same weekly amount feels very different split up in different ways. TRTify draws your estimated level from your own doses, and once you add a lab result, matches the curve to it.</p>
+        <div class="chips" role="group" aria-label="Pick a schedule">
+          <button class="chip" type="button" data-every="7" data-hl="5.5" aria-pressed="true">Once a week</button>
+          <button class="chip" type="button" data-every="3.5" data-hl="5.5" aria-pressed="false">Twice a week</button>
+          <button class="chip" type="button" data-every="2" data-hl="5.5" aria-pressed="false">Every other day</button>
+          <button class="chip" type="button" data-every="1" data-hl="0.35" aria-pressed="false">Daily gel</button>
+        </div>
+        <p class="chart-note">Try it: tap a schedule. This is an illustration of the app's estimate, not your real level. TRTify never tells you what dose to take; that stays between you and your doctor.</p>
+      </div>
+      <div class="chart-card reveal">
+        <div class="row">
+          <h3 id="chart-title">Once a week, four weeks</h3>
+          <span class="swing" id="swing">Swing ±40%</span>
+        </div>
+        <svg class="chart" id="chart" viewBox="0 0 600 300" role="img" aria-labelledby="chart-title">
+          <defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7C957" stop-opacity=".42"/><stop offset="1" stop-color="#A7C957" stop-opacity="0"/></linearGradient></defs>
+          <g id="grid"></g>
+          <path class="area" id="area" d=""/>
+          <line class="avg" id="avg" x1="0" x2="600" y1="150" y2="150"/>
+          <path class="curve" id="curve" d=""/>
+          <g id="doses"></g>
+        </svg>
+        <div class="legend"><span class="l1">Estimated level</span><span class="l2">Your average</span><span class="l3">A dose</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head-row center reveal">
+        <span class="kicker">The everyday part</span>
+        <h2 class="h2">Ten seconds a dose.</h2>
+        <p class="sub">Most days you'll open TRTify, tap once, and close it. The rest is there when you want it.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="num">1</span>
+          <div class="shot"><img src="/img/screen-log.jpg" width="1206" height="2622" loading="lazy" alt="Logging a dose with the amount, time and injection spot filled in"></div>
+          <h3>Log it</h3>
+          <p>Injections, gel, cream or pellets, on any schedule. Your usual dose and the next spot are already filled in.</p>
+        </div>
+        <div class="step reveal">
+          <span class="num">2</span>
+          <div class="shot"><img src="/img/screen-checkin.jpg" width="1206" height="2622" loading="lazy" alt="A quick check-in for energy, mood, libido and sleep"></div>
+          <h3>Check in</h3>
+          <p>Energy, mood, libido and sleep in a few taps. Over time you'll see which days after a dose feel best.</p>
+        </div>
+        <div class="step reveal">
+          <span class="num">3</span>
+          <div class="shot"><img src="/img/screen-level.jpg" width="1206" height="2622" loading="lazy" alt="The estimated level chart with lab results marked on it"></div>
+          <h3>Understand it</h3>
+          <p>Your curve, your labs and how you felt, side by side. Then take a one-page report to your doctor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROTATE -->
+  <section id="rotate" style="padding-top:0">
+    <div class="wrap rotate">
+      <div class="reveal">
+        <span class="kicker">Injection spots</span>
+        <h2 class="h2">Give every spot a rest.</h2>
+        <p class="sub">The body map remembers where you injected and lights up the spot that's rested longest. Shoulders, belly, hips, thighs and glutes, for shots into the muscle or under the skin.</p>
+        <ul class="ticks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Green</b> spots are rested, <b>amber</b> ones were used last week, <b>orange</b> ones were used in the last few days.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Turn off the spots you never use, and keep a note if one gets sore.</span></li>
+        </ul>
+      </div>
+      <div class="map-card reveal">
+        <div class="map-tabs" role="group" aria-label="Body side">
+          <button type="button" data-view="front" aria-pressed="true">Front</button>
+          <button type="button" data-view="back" aria-pressed="false">Back</button>
+        </div>
+        <div class="body-wrap" id="bodymap">
+          <svg viewBox="0 0 100 100" aria-hidden="true" fill="#E6EDE0"><use href="#body"/></svg>
+          <span class="side" style="left:6px" id="sideL">R</span><span class="side" style="right:6px" id="sideR">L</span>
+        </div>
+        <div class="map-foot">
+          <p id="map-status" aria-live="polite">Next: <b>Left thigh</b></p>
+          <button class="log-btn" type="button" id="log-shot">Log a shot here</button>
+        </div>
+        <div class="map-legend" aria-hidden="true"><span><i style="background:#5F8F4E"></i>Rested</span><span><i style="background:#C9A227"></i>Last week</span><span><i style="background:#C9762B"></i>Just used</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LABS -->
+  <section id="labs" class="dark">
+    <div class="wrap labs">
+      <div>
+        <div class="head-row reveal" style="margin-bottom:28px">
+          <span class="kicker">Labs in plain words</span>
+          <h2 class="h2">Know what your blood test is saying.</h2>
+          <p class="sub">Snap a photo of your lab report and the numbers fill in. Every result comes with your lab's own range, a trend over time and a short explanation in everyday words. Tap one:</p>
+        </div>
+        <div class="lab-list reveal">
+          <button class="lab" type="button" aria-expanded="true">
+            <span class="top-row"><b>Total testosterone<span class="badge ok">In range</span></b><span class="val">742<small>ng/dL</small></span></span>
+            <span class="range" aria-hidden="true"><i style="left:22%;right:30%"></i><em style="left:58%"></em></span>
+            <span class="why">All the testosterone in your blood. Yours is in your lab's range. Where in the range you feel best is personal, so TRTify shows it next to your check-ins.</span>
+          </button>
+          <button class="lab" type="button" aria-expanded="false">
+            <span class="top-row"><b>Hematocrit<span class="badge hi">A bit high</span></b><span class="val">52.1<small>%</small></span></span>
+            <span class="range" aria-hidden="true"><i style="left:25%;right:35%"></i><em style="left:72%"></em></span>
+            <span class="why">The share of your blood made of red blood cells. Testosterone can raise it, which makes blood thicker. Your doctor watches this one; it's worth bringing up at your next visit.</span>
+          </button>
+          <button class="lab" type="button" aria-expanded="false">
+            <span class="top-row"><b>Estradiol (E2)<span class="badge ok">In range</span></b><span class="val">36<small>pg/mL</small></span></span>
+            <span class="range" aria-hidden="true"><i style="left:15%;right:40%"></i><em style="left:50%"></em></span>
+            <span class="why">A form of estrogen your body makes from testosterone. Some is needed for bones, mood and libido. Very high or very low levels can both cause symptoms.</span>
+          </button>
+        </div>
+        <p class="scan-note reveal"><span aria-hidden="true">📷</span>Scanning and explanations happen on your phone. Your report is never uploaded.</p>
+      </div>
+      <div class="phone reveal"><img src="/img/screen-labs.jpg" width="1206" height="2622" loading="lazy" alt="The Labs screen with recent results and trends"></div>
+    </div>
+  </section>
+
+  <!-- FEEL -->
+  <section>
+    <div class="wrap duo-grid">
+      <div class="duo reveal">
+        <div class="phone a"><img src="/img/screen-insights.jpg" width="1206" height="2622" loading="lazy" alt="Insights showing which days after a dose feel best"></div>
+        <div class="phone b"><img src="/img/screen-report.jpg" width="1206" height="2622" loading="lazy" alt="The doctor report preview"></div>
+        <span class="label l1">Your best days</span>
+        <span class="label l2">One-page report</span>
+      </div>
+      <div class="reveal">
+        <span class="kicker">Ready for your doctor</span>
+        <h2 class="h2">Walk in with the whole picture.</h2>
+        <p class="sub">Appointments are short. TRTify puts your doses, labs, blood pressure, side effects and how you've felt on one clear page.</p>
+        <ul class="feel-list">
+          <li><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9 12l4 3 7-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Insights</b><span>Which day after a dose you feel best, and what changed since your last lab.</span></div></li>
+          <li><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg></span><div><b>Health sync</b><span>Weight, blood pressure, sleep, resting heart rate and steps from Health Connect or Apple Health.</span></div></li>
+          <li><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M9 8h6M9 12h6M9 16h3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span><div><b>Doctor report and CSV</b><span>A PDF to print or share, and every number exported whenever you like.</span></div></li>
+          <li><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 3v9m-3.5-3.5L12 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Vial tracker</b><span>See what's left in the vial and when to reorder, before you run out.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ON T -->
+  <section id="ont" class="ont">
+    <div class="wrap ont-grid">
+      <div class="reveal">
+        <span class="kicker">On T journey</span>
+        <h2 class="h2">Made for trans and nonbinary people on T, too.</h2>
+        <p class="sub">Turn on the On T journey and TRTify keeps a gentle record of your changes, at your own pace, with your own words. It's free for everyone.</p>
+        <div class="phone" style="margin-top:34px;width:min(260px,64vw)"><img src="/img/screen-journey.jpg" width="1206" height="2622" loading="lazy" alt="The On T journey screen with milestones and changes over time"></div>
+      </div>
+      <div class="ont-cards reveal">
+        <div class="ont-card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 8v8M17 6v12M3 11v2M21 10v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><h3>Changes over time</h3><p>Voice, facial and body hair, skin, muscle, periods and mood, with what's typical and when. Log what you notice, skip the rest.</p></div>
+        <div class="ont-card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M8 6l1.5-2.5h5L16 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg></span><h3>Progress photos</h3><p>Side by side, month by month. Kept inside the app, out of your camera roll.</p></div>
+        <div class="ont-card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.6-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>Milestones</h3><p>A time-on-T counter that marks 1, 3 and 6 months, your first year, and every year after.</p></div>
+        <div class="ont-card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20 20 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><h3>Discreet by default</h3><p>App lock, and reminders that don't say what they're for.</p></div>
+        <div class="ont-card wide">
+          <span class="wave" aria-hidden="true"><i style="height:30%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:100%"></i><i style="height:50%"></i><i style="height:75%"></i><i style="height:35%"></i><i style="height:65%"></i><i style="height:40%"></i><i style="height:20%"></i></span>
+          <div><h3>Voice diary</h3><p>Read the same line every few weeks, then play them back to hear how your voice has changed.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HONEST -->
+  <section>
+    <div class="wrap">
+      <div class="head-row reveal">
+        <span class="kicker">The honest bit</span>
+        <h2 class="h2">A tracker, not a doctor.</h2>
+        <p class="sub">TRTify helps you keep good records and understand them. It doesn't diagnose, and it will never suggest a dose.</p>
+      </div>
+      <div class="bento">
+        <div class="tile big reveal">
+          <div>
+            <span class="mark" style="background:#fff;color:#4C7740"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c3-9 5-9 8-4s5 5 8-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+            <h3>Estimates are labelled as estimates</h3>
+            <p>The level curve is a model based on published release times for each kind of testosterone, scaled to your own lab results. Bodies differ, so it's always shown as an estimate. Your blood test is the real number.</p>
+          </div>
+          <div class="never">
+            <div><svg aria-hidden="true"><use href="#i-check"/></svg>Explains your results</div>
+            <div><svg aria-hidden="true"><use href="#i-check"/></svg>Reminds you of your plan</div>
+            <div><svg aria-hidden="true"><use href="#i-x"/></svg>Tells you what dose to take</div>
+            <div><svg aria-hidden="true"><use href="#i-x"/></svg>Replaces your doctor</div>
+          </div>
+        </div>
+        <div class="tile dark-t reveal">
+          <span class="mark" style="background:#33463F;color:#A7C957"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
+          <h3>Private by design</h3>
+          <p>No account, no ads, no tracking. Your health data stays on your phone, and even the lab scanning runs on the device.</p>
+        </div>
+        <div class="tile reveal">
+          <span class="mark" style="background:#DFF0D1;color:#4C7740"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Your data, your copy</h3>
+          <p>Export to CSV any time, or make an encrypted backup and save it wherever you choose.</p>
+        </div>
+        <div class="tile wide reveal">
+          <span class="mark" style="background:#DFF0D1;color:#4C7740"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.5.8 2.3 2.6 2.5 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+          <h3>For everyone on testosterone</h3>
+          <p>Men on TRT, trans and nonbinary people on T, and anyone whose doctor prescribed testosterone. A simple mode hides everything but reminders and the log, and the whole app speaks 20 languages.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE -->
+  <section id="get" style="padding-top:0">
+    <div class="wrap">
+      <div class="head-row center reveal">
+        <span class="kicker">Pricing</span>
+        <h2 class="h2">Free for the everyday. Pro for the deep dive.</h2>
+        <p class="sub">Everything you need to stay on schedule is free, with no limits and no ads.</p>
+      </div>
+      <div class="plans">
+        <div class="plan reveal">
+          <h3>Free</h3>
+          <p class="tag">Forever, no trial, no catch.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Unlimited dose log, any schedule</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Reminders, discreet mode and app lock</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Injection spot rotation</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Lab results and charts</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Doctor report PDF and CSV export</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Home-screen widget</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>On T journey: changes, photos, voice diary</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Dose calculator and Learn guides</li>
+          </ul>
+          <span class="store" role="img" aria-label="Coming soon to Google Play" style="margin-top:auto;align-self:flex-start"><svg aria-hidden="true"><use href="#gplay"/></svg><span><small>Coming soon to</small>Google Play</span></span>
+        </div>
+        <div class="plan pro reveal">
+          <h3>TRTify Pro</h3>
+          <p class="tag">Everything in Free, plus:</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check-d"/></svg>Level curve matched to your own labs</li>
+            <li><svg aria-hidden="true"><use href="#i-check-d"/></svg>Insights: your best days after a dose</li>
+            <li><svg aria-hidden="true"><use href="#i-check-d"/></svg>Scan a lab report, the numbers fill in</li>
+            <li><svg aria-hidden="true"><use href="#i-check-d"/></svg>Lab results explained in plain words</li>
+            <li><svg aria-hidden="true"><use href="#i-check-d"/></svg>Health Connect and Apple Health sync</li>
+            <li><svg aria-hidden="true"><use href="#i-check-d"/></svg>Encrypted backup and restore</li>
+            <li><svg aria-hidden="true"><use href="#i-check-d"/></svg>Profiles for a partner or family</li>
+          </ul>
+          <div class="prices">
+            <div><b>$4.99</b><small>per month</small></div>
+            <div class="best"><em>Best value</em><b>$29.99</b><small>per year</small></div>
+            <div><b>$59.99</b><small>once, for life</small></div>
+          </div>
+          <p class="founding">🌱 <span><b>Founding members</b> who join during the beta get Pro free now, and keep it for $19.99 a year after.</span></p>
+        </div>
+      </div>
+      <p class="fine center">Prices in US dollars; Google Play shows the price in your currency. Payments and refunds are handled by Google Play.</p>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section style="padding-top:0">
+    <div class="wrap center reveal">
+      <span class="kicker">In your language</span>
+      <h2 class="h2">Speaks 20 languages.</h2>
+      <p class="sub">TRTify follows your phone's language, or you can pick one in Settings.</p>
+      <div class="langs" lang="mul">
+        <span lang="en">English</span><span lang="es">Español</span><span lang="pt-BR">Português</span><span lang="de">Deutsch</span><span lang="fr">Français</span><span lang="it">Italiano</span><span lang="pl">Polski</span><span lang="tr">Türkçe</span><span lang="ru">Русский</span><span lang="ro">Română</span><span lang="el">Ελληνικά</span><span lang="ar" dir="rtl">العربية</span><span lang="he" dir="rtl">עברית</span><span lang="hi">हिन्दी</span><span lang="th">ไทย</span><span lang="vi">Tiếng Việt</span><span lang="id">Bahasa Indonesia</span><span lang="ja">日本語</span><span lang="ko">한국어</span><span lang="zh-Hant">繁體中文</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap faq-grid">
+      <div class="reveal">
+        <span class="kicker">Questions</span>
+        <h2 class="h2">Good to know.</h2>
+        <p class="sub">Something else? Write to <a href="mailto:hello@trtify.com" style="color:var(--forest-d);font-weight:700">hello@trtify.com</a>. A real person reads every email.</p>
+      </div>
+      <div class="reveal">
+        <details open><summary>Who is TRTify for?</summary><p>Anyone using testosterone: men on testosterone replacement therapy (TRT), trans men and nonbinary people on T, and anyone whose doctor has prescribed it. It works with injections, gel, cream and pellets, and you can track other medicines like hCG or estrogen blockers too.</p></details>
+        <details><summary>Does it tell me what dose to take?</summary><p>No. TRTify records what you and your doctor decided and shows what it might mean. It never suggests changing a dose. If something looks off, it points you to your doctor.</p></details>
+        <details><summary>How accurate is the estimated level?</summary><p>It's an estimate. TRTify uses typical release times for each kind of testosterone and your doses to draw the shape of the curve. When you add lab results, it scales the curve to match them, which usually makes it much closer. A blood test is always the real answer.</p></details>
+        <details><summary>Where is my data stored?</summary><p>On your phone, and nowhere else. There's no account and no TRTify server holding your health data. If you make a backup, it's encrypted and saved where you choose. See the <a href="/privacy/" style="color:var(--forest-d);font-weight:700">privacy policy</a> for the details.</p></details>
+        <details><summary>Does it work without internet?</summary><p>Yes. Logging, reminders, charts, the body map, the report and lab scanning all work offline.</p></details>
+        <details><summary>Is there an iPhone version?</summary><p>TRTify is coming to Android first, through Google Play. An iPhone version is in the works.</p></details>
+        <details><summary>What is a founding member?</summary><p>Everyone who joins during the beta. You get every Pro feature free while we're in beta, and you keep Pro for $19.99 a year afterwards, instead of $29.99.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" style="padding-top:0">
+    <div class="wrap reveal">
+      <svg class="logo-big" aria-hidden="true"><use href="#mark"/></svg>
+      <h2 class="h2">Stay on schedule, calmly.</h2>
+      <p class="sub" style="margin-inline:auto">Free to download. No account to make. Your data stays yours.</p>
+      <div class="cta-row">
+        <span class="store" role="img" aria-label="Coming soon to Google Play"><svg aria-hidden="true"><use href="#gplay"/></svg><span><small>Coming soon to</small>Google Play</span></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="TRTify home"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span>TRT<b>ify</b></span></a>
+    <nav aria-label="Footer">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="mailto:hello@trtify.com">Contact</a>
+    </nav>
+    <p class="note">© <span class="year">2026</span> Voratille Apps. TRTify is a tracking tool and does not give medical advice. Always follow your doctor's guidance.</p>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>
